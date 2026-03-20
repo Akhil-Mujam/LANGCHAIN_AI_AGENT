@@ -1,29 +1,17 @@
-🤖 AI Agent Dashboard
-An intelligent conversational agent powered by Groq + Llama 3.3 that can search the web, fetch live news, perform calculations, and more — all through a simple chat interface built with Streamlit.
+### Overview of the AI Agent Architecture
+This agent is built using a modern AI architecture that combines large language models (LLMs) with specialized tools. The fundamental design pattern follows what's known as a "tool-using agent" architecture, where an LLM acts as the brain that can reason about problems and decide which specialized tools to use to accomplish tasks. Core Components and Technologies
 
-🧠 Architecture Overview
-This agent follows the tool-using agent pattern: a large language model acts as the reasoning brain that decides which specialized tool to invoke based on the user's request. Rather than hardcoding logic for every possible query, the LLM dynamically selects the right tool and interprets the result.
-User Input
-    │
-    ▼
-┌─────────────────────────┐
-│   LLM (Llama 3.3 70B)   │  ← reasons about the task
-│   via Groq API           │
-└──────────┬──────────────┘
-           │ selects tool
-    ┌──────┴───────┐
-    ▼              ▼
-[Web Search]  [NewsData.io]  [Calculator]  [Clock]
-    │              │               │           │
-    └──────────────┴───────────────┴───────────┘
-                        │
-                   Tool Result
-                        │
-                        ▼
-               Final Response to User
+### Framework: LangChain
+LangChain is an open-source framework designed specifically for building LLM-powered applications. It provides the scaffolding for connecting language models to external tools and data sources.
 
-⚙️ Tech Stack
-LayerTechnologyLanguage ModelLlama 3.3 70B (via Groq)Agent FrameworkLangChain + LangGraph (create_agent)Web SearchDuckDuckGo (langchain-community)News APINewsData.ioUIStreamlitEnvironmentPython dotenv
+## Language Model: Groq + Llama 3.3
+We used Llama 3.3 , which supports function calling. This allows the model to determine when to use which tools in a structured way.
 
-🛠️ Tools Available
-ToolDescriptionweb_searchSearches the web via DuckDuckGo for any current informationget_latest_newsFetches top headlines by topic or category (sports, tech, business…)get_location_newsFetches news specific to a city or region (e.g. Chennai, Mumbai)calculatorEvaluates any Python math expressionget_current_timeReturns the current date and time in IST
+### Agent Type: OpenAI Tools Agent
+We implemented the agent using LangChain's create_agent pattern. 
+
+### User Interface: Streamlit
+Streamlit provides a simple way to create web interfaces for machine learning models. We built a chat interface where users can interact with the agent in natural language.
+
+### External APIs: NewsAPI
+For real-time news data, we integrated with NewsAPI. This allows the agent to fetch current news about any topic or location.
