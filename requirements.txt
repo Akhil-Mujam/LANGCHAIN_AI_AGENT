@@ -1,0 +1,11 @@
+# Recommended pinned style for reproducibility
+streamlit
+python-dotenv
+langchain
+langchain-core
+langchain-groq
+langchain-community
+openai
+requests
+uuid
+ddgs
